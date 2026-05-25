@@ -1,0 +1,1016 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --deep: #2C3421;
+  --olive: #5C6B3A;
+  --sage: #8FA06A;
+  --sage-lt: #B8C9A0;
+  --powder: #A8C4D4;
+  --powder-deep: #6B9AB2;
+  --hibiscus: #C4624A;
+  --cream: #F5F2EA;
+  --parchment: #EDE8DC;
+  --gold: #C9A96E;
+  --charcoal: #3A3A36;
+  --fg: var(--font-sans, 'Jost', sans-serif);
+  --serif: var(--font-serif, 'Cormorant Garamond', serif);
+}
+
+.app-wrap {
+  background: #1e2115;
+  padding: 24px 12px 32px;
+  font-family: 'Jost', sans-serif;
+}
+
+.screen-label {
+  font-family: 'Jost', sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(184,201,160,0.5);
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.phone {
+  width: 320px;
+  margin: 0 auto 36px;
+  background: var(--cream);
+  border-radius: 36px;
+  overflow: hidden;
+  border: 1px solid rgba(184,201,160,0.2);
+}
+
+.status-bar {
+  background: var(--deep);
+  padding: 12px 20px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.status-time { font-size: 12px; font-weight: 500; color: var(--cream); }
+.status-icons { display: flex; gap: 5px; align-items: center; }
+.status-dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(245,242,234,0.6); }
+
+.screen { background: var(--cream); min-height: 580px; }
+
+/* ── SPLASH ── */
+.splash {
+  background: var(--deep);
+  min-height: 580px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 28px;
+}
+.splash-icon { margin-bottom: 20px; }
+.splash-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  color: var(--cream);
+  margin-bottom: 6px;
+}
+.splash-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--powder);
+  margin-bottom: 48px;
+  letter-spacing: 0.04em;
+}
+.btn-primary-app {
+  width: 100%;
+  padding: 14px;
+  background: var(--olive);
+  color: var(--cream);
+  border: none;
+  border-radius: 4px;
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+.btn-ghost-app {
+  width: 100%;
+  padding: 13px;
+  background: transparent;
+  color: var(--sage-lt);
+  border: 0.5px solid rgba(184,201,160,0.3);
+  border-radius: 4px;
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.splash-footer {
+  margin-top: 32px;
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  color: rgba(184,201,160,0.35);
+  text-transform: uppercase;
+}
+
+/* ── ONBOARDING ── */
+.onboard-header {
+  background: var(--deep);
+  padding: 20px 20px 24px;
+}
+.onboard-step {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.step-dot {
+  height: 2px;
+  border-radius: 2px;
+  flex: 1;
+  background: rgba(184,201,160,0.2);
+}
+.step-dot.active { background: var(--sage); }
+.step-dot.done { background: rgba(184,201,160,0.5); }
+.onboard-q {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+.onboard-sub {
+  font-size: 11px;
+  font-weight: 300;
+  color: rgba(169,196,212,0.7);
+  letter-spacing: 0.05em;
+}
+.onboard-body { padding: 20px; }
+.field-label {
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 6px;
+}
+.field-input {
+  width: 100%;
+  padding: 11px 14px;
+  background: white;
+  border: 0.5px solid rgba(44,52,33,0.15);
+  border-radius: 3px;
+  font-family: 'Jost', sans-serif;
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--deep);
+  margin-bottom: 14px;
+}
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tradition-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+.tradition-chip {
+  padding: 12px 10px;
+  border: 0.5px solid rgba(44,52,33,0.15);
+  border-radius: 4px;
+  background: white;
+  text-align: center;
+  cursor: pointer;
+}
+.tradition-chip.selected {
+  border-color: var(--olive);
+  background: rgba(92,107,58,0.06);
+}
+.tradition-chip-name {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--deep);
+  margin-bottom: 2px;
+}
+.tradition-chip-sub {
+  font-size: 9px;
+  font-weight: 300;
+  color: var(--sage);
+  letter-spacing: 0.08em;
+}
+
+/* ── HOME ── */
+.home-header {
+  background: var(--deep);
+  padding: 16px 20px 20px;
+}
+.home-greeting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2px;
+}
+.home-greeting {
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+.home-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 300;
+  color: var(--cream);
+}
+.home-date {
+  font-size: 10px;
+  font-weight: 300;
+  color: rgba(169,196,212,0.6);
+  letter-spacing: 0.08em;
+}
+.avatar-ring {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid rgba(184,201,160,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px; color: var(--sage-lt);
+}
+.daily-card {
+  margin: 0 20px 0;
+  background: rgba(92,107,58,0.15);
+  border: 0.5px solid rgba(184,201,160,0.2);
+  border-radius: 6px;
+  padding: 14px 16px;
+}
+.daily-label {
+  font-size: 8px;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 6px;
+}
+.daily-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--cream);
+  line-height: 1.5;
+}
+.home-body { padding: 16px 20px; }
+.section-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+.section-title-sm {
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+}
+.section-see-all {
+  font-size: 10px;
+  font-weight: 300;
+  color: var(--sage);
+  letter-spacing: 0.05em;
+}
+.reading-card {
+  background: white;
+  border: 0.5px solid rgba(44,52,33,0.1);
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+}
+.reading-card-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 6px;
+}
+.reading-card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--deep);
+  flex: 1;
+}
+.badge-sm {
+  font-size: 8px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 3px 7px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.badge-vedic { background: rgba(92,107,58,0.1); color: var(--olive); }
+.badge-kabbalah { background: rgba(168,196,212,0.2); color: var(--powder-deep); }
+.badge-chinese { background: rgba(201,169,110,0.15); color: #8A6E30; }
+.badge-western { background: rgba(196,98,74,0.1); color: var(--hibiscus); }
+.reading-card-body {
+  font-size: 11px;
+  font-weight: 300;
+  color: rgba(58,58,54,0.7);
+  line-height: 1.55;
+}
+.quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.quick-tile {
+  background: var(--parchment);
+  border: 0.5px solid rgba(44,52,33,0.08);
+  border-radius: 6px;
+  padding: 12px;
+}
+.quick-tile-icon { margin-bottom: 6px; }
+.quick-tile-name {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--deep);
+  margin-bottom: 2px;
+}
+.quick-tile-sub {
+  font-size: 9px;
+  font-weight: 300;
+  color: var(--sage);
+}
+
+/* ── CHART ── */
+.chart-header {
+  background: var(--deep);
+  padding: 16px 20px 0;
+}
+.chart-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 0.5px solid rgba(184,201,160,0.15);
+  margin-top: 12px;
+}
+.chart-tab {
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(184,201,160,0.45);
+  padding: 8px 12px;
+  border-bottom: 1.5px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.chart-tab.active {
+  color: var(--sage-lt);
+  border-bottom-color: var(--sage);
+}
+.chart-body { padding: 16px 20px; }
+.chart-name-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+.chart-person-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  color: var(--deep);
+}
+.chart-person-sub {
+  font-size: 10px;
+  font-weight: 300;
+  color: var(--sage);
+  letter-spacing: 0.08em;
+}
+.chart-edit-btn {
+  font-size: 10px;
+  font-weight: 300;
+  color: var(--sage);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 0.5px solid rgba(143,160,106,0.35);
+  padding: 4px 10px;
+  border-radius: 3px;
+  background: transparent;
+  cursor: pointer;
+}
+.natal-wheel {
+  margin: 0 auto 16px;
+  display: block;
+}
+.planet-list { display: flex; flex-direction: column; gap: 6px; }
+.planet-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: white;
+  border: 0.5px solid rgba(44,52,33,0.08);
+  border-radius: 4px;
+}
+.planet-name {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--deep);
+  width: 60px;
+}
+.planet-pos {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--olive);
+  flex: 1;
+  text-align: center;
+}
+.planet-meaning {
+  font-size: 10px;
+  font-weight: 300;
+  color: var(--sage);
+  text-align: right;
+  max-width: 90px;
+}
+
+/* ── COMMUNITY ── */
+.community-header {
+  background: var(--deep);
+  padding: 16px 20px 20px;
+}
+.community-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 300;
+  color: var(--cream);
+  margin-bottom: 2px;
+}
+.community-sub {
+  font-size: 10px;
+  font-weight: 300;
+  color: rgba(169,196,212,0.6);
+  letter-spacing: 0.08em;
+}
+.community-body { padding: 16px 20px; }
+.circle-card {
+  background: white;
+  border: 0.5px solid rgba(44,52,33,0.1);
+  border-radius: 6px;
+  padding: 14px;
+  margin-bottom: 8px;
+}
+.circle-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 6px;
+}
+.circle-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
+  color: var(--deep);
+  margin-bottom: 2px;
+}
+.circle-meta {
+  font-size: 10px;
+  font-weight: 300;
+  color: var(--sage);
+}
+.circle-join {
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--olive);
+  border: 0.5px solid rgba(92,107,58,0.4);
+  padding: 4px 10px;
+  border-radius: 3px;
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.circle-desc {
+  font-size: 11px;
+  font-weight: 300;
+  color: rgba(58,58,54,0.7);
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+.circle-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.circle-members {
+  display: flex;
+}
+.member-dot {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid var(--cream);
+  background: var(--parchment);
+  margin-left: -6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 8px; color: var(--sage);
+  font-weight: 500;
+}
+.member-dot:first-child { margin-left: 0; }
+.circle-count {
+  font-size: 10px;
+  font-weight: 300;
+  color: var(--sage);
+}
+.karma-banner {
+  background: rgba(92,107,58,0.08);
+  border: 0.5px solid rgba(92,107,58,0.15);
+  border-radius: 6px;
+  padding: 14px;
+  margin-bottom: 8px;
+}
+.karma-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px;
+  color: var(--deep);
+  margin-bottom: 4px;
+}
+.karma-text {
+  font-size: 11px;
+  font-weight: 300;
+  color: rgba(58,58,54,0.7);
+  line-height: 1.5;
+}
+
+/* ── NAV ── */
+.bottom-nav {
+  background: var(--deep);
+  border-top: 0.5px solid rgba(184,201,160,0.12);
+  padding: 10px 0 16px;
+  display: flex;
+  justify-content: space-around;
+}
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+.nav-icon {
+  width: 22px; height: 22px;
+  display: flex; align-items: center; justify-content: center;
+}
+.nav-label {
+  font-size: 9px;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.nav-item.active .nav-label { color: var(--sage-lt); }
+.nav-item:not(.active) .nav-label { color: rgba(184,201,160,0.35); }
+
+/* ── FLOW DIAGRAM ── */
+.flow-wrap {
+  padding: 20px 16px;
+}
+.flow-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-weight: 300;
+  color: rgba(184,201,160,0.8);
+  margin-bottom: 16px;
+  text-align: center;
+  letter-spacing: 0.05em;
+}
+
+</style>
+
+<h2 class="sr-only" style="position:absolute;left:-9999px">Mandhara app UI — flow diagram and five screen mockups</h2>
+
+<div class="app-wrap">
+
+  <div class="flow-wrap">
+    <div class="flow-title">App flow</div>
+    <svg width="348" height="120" viewBox="0 0 348 120" role="img" xmlns="http://www.w3.org/2000/svg">
+      <title>Mandhara app user flow</title>
+      <desc>Flow from Splash to Onboarding to Home, branching to Chart, Readings, and Community</desc>
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#8FA06A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+      <rect x="2" y="40" width="56" height="28" rx="4" fill="#2C3421" stroke="#5C6B3A" stroke-width="0.5"/>
+      <text x="30" y="57" font-family="Jost,sans-serif" font-size="9" fill="#B8C9A0" text-anchor="middle">Splash</text>
+      <line x1="58" y1="54" x2="74" y2="54" stroke="#8FA06A" stroke-width="0.8" marker-end="url(#arr)"/>
+      <rect x="76" y="40" width="62" height="28" rx="4" fill="#2C3421" stroke="#5C6B3A" stroke-width="0.5"/>
+      <text x="107" y="57" font-family="Jost,sans-serif" font-size="9" fill="#B8C9A0" text-anchor="middle">Onboarding</text>
+      <line x1="138" y1="54" x2="154" y2="54" stroke="#8FA06A" stroke-width="0.8" marker-end="url(#arr)"/>
+      <rect x="156" y="40" width="46" height="28" rx="4" fill="#5C6B3A" stroke="#8FA06A" stroke-width="0.8"/>
+      <text x="179" y="57" font-family="Jost,sans-serif" font-size="9" fill="#F5F2EA" text-anchor="middle">Home</text>
+      <line x1="202" y1="46" x2="240" y2="20" stroke="#8FA06A" stroke-width="0.7" marker-end="url(#arr)"/>
+      <rect x="242" y="6" width="46" height="24" rx="4" fill="#2C3421" stroke="#5C6B3A" stroke-width="0.5"/>
+      <text x="265" y="21" font-family="Jost,sans-serif" font-size="8.5" fill="#B8C9A0" text-anchor="middle">Chart</text>
+      <line x1="202" y1="54" x2="240" y2="54" stroke="#8FA06A" stroke-width="0.7" marker-end="url(#arr)"/>
+      <rect x="242" y="42" width="46" height="24" rx="4" fill="#2C3421" stroke="#5C6B3A" stroke-width="0.5"/>
+      <text x="265" y="57" font-family="Jost,sans-serif" font-size="8.5" fill="#B8C9A0" text-anchor="middle">Readings</text>
+      <line x1="202" y1="62" x2="240" y2="88" stroke="#8FA06A" stroke-width="0.7" marker-end="url(#arr)"/>
+      <rect x="242" y="76" width="56" height="24" rx="4" fill="#2C3421" stroke="#5C6B3A" stroke-width="0.5"/>
+      <text x="270" y="91" font-family="Jost,sans-serif" font-size="8.5" fill="#B8C9A0" text-anchor="middle">Community</text>
+      <rect x="298" y="42" width="46" height="24" rx="4" fill="#2C3421" stroke="rgba(92,107,58,0.4)" stroke-width="0.5" stroke-dasharray="3,2"/>
+      <text x="321" y="57" font-family="Jost,sans-serif" font-size="8" fill="rgba(184,201,160,0.4)" text-anchor="middle">Settings</text>
+    </svg>
+  </div>
+
+  <div class="screen-label">01 · Splash</div>
+  <div class="phone">
+    <div class="status-bar">
+      <span class="status-time">9:41</span>
+      <div class="status-icons"><div class="status-dot"></div><div class="status-dot"></div><div class="status-dot"></div></div>
+    </div>
+    <div class="splash">
+      <div class="splash-icon">
+        <svg width="72" height="72" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(36,36)">
+            <path d="M0,-28 C4,-23 8,-17 6,-10 C4,-5 1,-2 0,0 C-1,-2 -4,-5 -6,-10 C-8,-17 -4,-23 0,-28Z" fill="none" stroke="#B8C9A0" stroke-width="1.2"/>
+            <path d="M-24,-8 C-20,-14 -12,-15 -7,-10 C-4,-7 -1,-3 0,0 C-2,-2 -6,-3 -10,-2 C-16,-1 -22,1 -24,-8Z" fill="none" stroke="#B8C9A0" stroke-width="1.2"/>
+            <path d="M24,-8 C20,-14 12,-15 7,-10 C4,-7 1,-3 0,0 C2,-2 6,-3 10,-2 C16,-1 22,1 24,-8Z" fill="none" stroke="#B8C9A0" stroke-width="1.2"/>
+            <path d="M-15,20 C-15,12 -9,6 -5,4 C-2,2 0,0 0,0 C0,0 -1,5 -5,10 C-9,15 -14,22 -15,20Z" fill="none" stroke="#B8C9A0" stroke-width="1.2"/>
+            <path d="M15,20 C15,12 9,6 5,4 C2,2 0,0 0,0 C0,0 1,5 5,10 C9,15 14,22 15,20Z" fill="none" stroke="#B8C9A0" stroke-width="1.2"/>
+            <circle cx="0" cy="0" r="3" fill="#C4624A"/>
+            <line x1="0" y1="-3" x2="0" y2="-11" stroke="#B8C9A0" stroke-width="0.9"/>
+            <circle cx="0" cy="-12.5" r="1.4" fill="#B8C9A0"/>
+            <line x1="0" y1="-3" x2="-6" y2="-9" stroke="#B8C9A0" stroke-width="0.75"/>
+            <circle cx="-6.8" cy="-9.8" r="1.2" fill="#B8C9A0"/>
+            <line x1="0" y1="-3" x2="6" y2="-9" stroke="#B8C9A0" stroke-width="0.75"/>
+            <circle cx="6.8" cy="-9.8" r="1.2" fill="#B8C9A0"/>
+            <line x1="0" y1="-3" x2="-10" y2="-5" stroke="#B8C9A0" stroke-width="0.75"/>
+            <circle cx="-11" cy="-5.5" r="1.2" fill="#B8C9A0"/>
+            <line x1="0" y1="-3" x2="10" y2="-5" stroke="#B8C9A0" stroke-width="0.75"/>
+            <circle cx="11" cy="-5.5" r="1.2" fill="#B8C9A0"/>
+          </g>
+        </svg>
+      </div>
+      <div class="splash-name">Mandhara</div>
+      <div class="splash-tagline">Where every tradition finds its root</div>
+      <button class="btn-primary-app">Begin your journey</button>
+      <button class="btn-ghost-app">I have an account</button>
+      <div class="splash-footer">Estd 2026 · Multi-faith intelligence</div>
+    </div>
+  </div>
+
+  <div class="screen-label">02 · Onboarding — birth details</div>
+  <div class="phone">
+    <div class="status-bar">
+      <span class="status-time">9:42</span>
+      <div class="status-icons"><div class="status-dot"></div><div class="status-dot"></div><div class="status-dot"></div></div>
+    </div>
+    <div class="screen">
+      <div class="onboard-header">
+        <div class="onboard-step">
+          <div class="step-dot done"></div>
+          <div class="step-dot active"></div>
+          <div class="step-dot"></div>
+          <div class="step-dot"></div>
+        </div>
+        <div class="onboard-q">Your birth details</div>
+        <div class="onboard-sub">These root your readings across all traditions</div>
+      </div>
+      <div class="onboard-body">
+        <div class="field-label">Full name</div>
+        <div class="field-input" style="color:#2C3421;background:#fff;display:flex;align-items:center;">Dhara</div>
+        <div class="field-label">Date of birth</div>
+        <div class="field-row">
+          <div class="field-input" style="color:#2C3421;background:#fff;display:flex;align-items:center;">15</div>
+          <div class="field-input" style="color:#2C3421;background:#fff;display:flex;align-items:center;">March 1999</div>
+        </div>
+        <div class="field-label">Time of birth</div>
+        <div class="field-input" style="color:#2C3421;background:#fff;display:flex;align-items:center;">06 : 40 AM</div>
+        <div class="field-label">Place of birth</div>
+        <div class="field-input" style="color:#2C3421;background:#fff;display:flex;align-items:center;">Delhi, India</div>
+        <div style="margin-top:4px;font-size:10px;font-weight:300;color:rgba(143,160,106,0.7);letter-spacing:0.05em;">Exact time gives more precise readings. Approximate is fine.</div>
+        <button class="btn-primary-app" style="margin-top:20px;">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen-label">03 · Onboarding — choose traditions</div>
+  <div class="phone">
+    <div class="status-bar">
+      <span class="status-time">9:43</span>
+      <div class="status-icons"><div class="status-dot"></div><div class="status-dot"></div><div class="status-dot"></div></div>
+    </div>
+    <div class="screen">
+      <div class="onboard-header">
+        <div class="onboard-step">
+          <div class="step-dot done"></div>
+          <div class="step-dot done"></div>
+          <div class="step-dot active"></div>
+          <div class="step-dot"></div>
+        </div>
+        <div class="onboard-q">Which traditions call to you?</div>
+        <div class="onboard-sub">You can explore all. Pick your starting points.</div>
+      </div>
+      <div class="onboard-body">
+        <div class="tradition-grid">
+          <div class="tradition-chip selected">
+            <div class="tradition-chip-name">Vedic astrology</div>
+            <div class="tradition-chip-sub">Jyotisha</div>
+          </div>
+          <div class="tradition-chip">
+            <div class="tradition-chip-name">Western astrology</div>
+            <div class="tradition-chip-sub">Tropical</div>
+          </div>
+          <div class="tradition-chip selected">
+            <div class="tradition-chip-name">Kabbalah</div>
+            <div class="tradition-chip-sub">Tree of Life</div>
+          </div>
+          <div class="tradition-chip">
+            <div class="tradition-chip-name">Chinese astrology</div>
+            <div class="tradition-chip-sub">Ba Zi · Zi Wei</div>
+          </div>
+          <div class="tradition-chip">
+            <div class="tradition-chip-name">Human Design</div>
+            <div class="tradition-chip-sub">Ra Uru Hu</div>
+          </div>
+          <div class="tradition-chip selected">
+            <div class="tradition-chip-name">Tarot</div>
+            <div class="tradition-chip-sub">Major arcana</div>
+          </div>
+        </div>
+        <button class="btn-primary-app">Generate my chart</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen-label">04 · Home</div>
+  <div class="phone">
+    <div class="status-bar">
+      <span class="status-time">9:45</span>
+      <div class="status-icons"><div class="status-dot"></div><div class="status-dot"></div><div class="status-dot"></div></div>
+    </div>
+    <div class="screen" style="background:var(--cream);">
+      <div class="home-header">
+        <div class="home-greeting-row">
+          <div>
+            <div class="home-greeting">Good morning</div>
+            <div class="home-name">Dhara</div>
+          </div>
+          <div class="avatar-ring">D</div>
+        </div>
+        <div class="home-date" style="margin:8px 0 14px;">Sunday, 3 May 2026 · Vaishakha Krishna Panchami</div>
+        <div class="daily-card">
+          <div class="daily-label">Today's insight</div>
+          <div class="daily-text">"Saturn aspects your 7th house. What you commit to today is built to last. Do not resist the weight — it is teaching you your own foundation."</div>
+        </div>
+      </div>
+      <div class="home-body">
+        <div class="section-row">
+          <div class="section-title-sm">Your readings</div>
+          <div class="section-see-all">See all</div>
+        </div>
+        <div class="reading-card">
+          <div class="reading-card-row">
+            <div class="reading-card-title">Rahu Mahadasha — what it means now</div>
+            <div class="badge-sm badge-vedic">Vedic</div>
+          </div>
+          <div class="reading-card-body">Rahu amplifies your hunger for the unfamiliar. This period asks you to expand without losing your roots.</div>
+        </div>
+        <div class="reading-card">
+          <div class="reading-card-row">
+            <div class="reading-card-title">Chesed and the quality of giving</div>
+            <div class="badge-sm badge-kabbalah">Kabbalah</div>
+          </div>
+          <div class="reading-card-body">The fourth sefirah illuminates what you pour outward this week — and what returns.</div>
+        </div>
+        <div class="section-row" style="margin-top:14px;">
+          <div class="section-title-sm">Explore</div>
+        </div>
+        <div class="quick-grid">
+          <div class="quick-tile">
+            <div class="quick-tile-icon">
+              <svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7" fill="none" stroke="#8FA06A" stroke-width="0.8"/><circle cx="9" cy="9" r="3" fill="none" stroke="#8FA06A" stroke-width="0.8"/><line x1="9" y1="2" x2="9" y2="5" stroke="#8FA06A" stroke-width="0.7"/><line x1="9" y1="13" x2="9" y2="16" stroke="#8FA06A" stroke-width="0.7"/><line x1="2" y1="9" x2="5" y2="9" stroke="#8FA06A" stroke-width="0.7"/><line x1="13" y1="9" x2="16" y2="9" stroke="#8FA06A" stroke-width="0.7"/></svg>
+            </div>
+            <div class="quick-tile-name">Natal chart</div>
+            <div class="quick-tile-sub">Full multi-tradition</div>
+          </div>
+          <div class="quick-tile">
+            <div class="quick-tile-icon">
+              <svg width="18" height="18" viewBox="0 0 18 18"><rect x="2" y="2" width="14" height="14" rx="2" fill="none" stroke="#8FA06A" stroke-width="0.8"/><line x1="6" y1="2" x2="6" y2="16" stroke="#8FA06A" stroke-width="0.5" opacity="0.5"/><line x1="12" y1="2" x2="12" y2="16" stroke="#8FA06A" stroke-width="0.5" opacity="0.5"/><line x1="2" y1="7" x2="16" y2="7" stroke="#8FA06A" stroke-width="0.5" opacity="0.5"/><line x1="2" y1="12" x2="16" y2="12" stroke="#8FA06A" stroke-width="0.5" opacity="0.5"/></svg>
+            </div>
+            <div class="quick-tile-name">Transits</div>
+            <div class="quick-tile-sub">Current movements</div>
+          </div>
+          <div class="quick-tile">
+            <div class="quick-tile-icon">
+              <svg width="18" height="18" viewBox="0 0 18 18"><polygon points="9,2 11,7 16,7 12,10.5 13.5,16 9,13 4.5,16 6,10.5 2,7 7,7" fill="none" stroke="#8FA06A" stroke-width="0.8"/></svg>
+            </div>
+            <div class="quick-tile-name">Tarot</div>
+            <div class="quick-tile-sub">Daily draw</div>
+          </div>
+          <div class="quick-tile">
+            <div class="quick-tile-icon">
+              <svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="6" r="3" fill="none" stroke="#8FA06A" stroke-width="0.8"/><path d="M3 16 C3 12 6 10 9 10 C12 10 15 12 15 16" fill="none" stroke="#8FA06A" stroke-width="0.8"/></svg>
+            </div>
+            <div class="quick-tile-name">Circles</div>
+            <div class="quick-tile-sub">Community</div>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item active">
+          <div class="nav-icon"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 9L9 3L16 9V16H11V11H7V16H2V9Z" fill="none" stroke="#B8C9A0" stroke-width="1"/></svg></div>
+          <div class="nav-label">Home</div>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6" fill="none" stroke="rgba(184,201,160,0.35)" stroke-width="1"/><circle cx="9" cy="9" r="2" fill="none" stroke="rgba(184,201,160,0.35)" stroke-width="1"/></svg></div>
+          <div class="nav-label">Chart</div>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon"><svg width="18" height="18" viewBox="0 0 18 18"><rect x="2" y="4" width="14" height="11" rx="2" fill="none" stroke="rgba(184,201,160,0.35)" stroke-width="1"/><line x1="5" y1="8" x2="13" y2="8" stroke="rgba(184,201,160,0.35)" stroke-width="0.8"/><line x1="5" y1="11" x2="10" y2="11" stroke="rgba(184,201,160,0.35)" stroke-width="0.8"/></svg></div>
+          <div class="nav-label">Readings</div>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="6" r="2.5" fill="none" stroke="rgba(184,201,160,0.35)" stroke-width="1"/><path d="M4 15 C4 12 6.5 10 9 10 C11.5 10 14 12 14 15" fill="none" stroke="rgba(184,201,160,0.35)" stroke-width="1"/></svg></div>
+          <div class="nav-label">Circles</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen-label">05 · Chart view — Vedic</div>
+  <div class="phone">
+    <div class="status-bar">
+      <span class="status-time">9:48</span>
+      <div class="status-icons"><div class="status-dot"></div><div class="status-dot"></div><div class="status-dot"></div></div>
+    </div>
+    <div class="screen">
+      <div class="chart-header">
+        <div class="chart-name-row" style="margin-top:4px;">
+          <div>
+            <div class="chart-person-name">Dhara's chart</div>
+            <div class="chart-person-sub">15 Mar 1999 · 6:40 AM · Delhi</div>
+          </div>
+          <button class="chart-edit-btn">Edit</button>
+        </div>
+        <div class="chart-tabs">
+          <div class="chart-tab active">Vedic</div>
+          <div class="chart-tab">Western</div>
+          <div class="chart-tab">Kabbalah</div>
+          <div class="chart-tab">Ba Zi</div>
+        </div>
+      </div>
+      <div class="chart-body">
+        <svg class="natal-wheel" width="180" height="180" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="90" cy="90" r="82" fill="none" stroke="rgba(44,52,33,0.1)" stroke-width="0.5"/>
+          <circle cx="90" cy="90" r="60" fill="none" stroke="rgba(92,107,58,0.2)" stroke-width="0.5"/>
+          <circle cx="90" cy="90" r="36" fill="none" stroke="rgba(92,107,58,0.15)" stroke-width="0.5"/>
+          <circle cx="90" cy="90" r="10" fill="#2C3421"/>
+          <g stroke="rgba(44,52,33,0.15)" stroke-width="0.5">
+            <line x1="90" y1="8" x2="90" y2="172"/>
+            <line x1="8" y1="90" x2="172" y2="90"/>
+            <line x1="32" y1="32" x2="148" y2="148"/>
+            <line x1="148" y1="32" x2="32" y2="148"/>
+          </g>
+          <g font-family="Jost,sans-serif" font-size="8" fill="#5C6B3A">
+            <text x="86" y="22" text-anchor="middle">Asc</text>
+            <text x="156" y="94" text-anchor="start">7th</text>
+            <text x="86" y="170" text-anchor="middle">4th</text>
+            <text x="12" y="94" text-anchor="start">10th</text>
+          </g>
+          <circle cx="90" cy="30" r="5" fill="#C4624A"/>
+          <text x="90" y="33" font-family="Jost,sans-serif" font-size="6.5" fill="#F5F2EA" text-anchor="middle">Su</text>
+          <circle cx="140" cy="55" r="5" fill="#8FA06A"/>
+          <text x="140" y="58" font-family="Jost,sans-serif" font-size="6.5" fill="#F5F2EA" text-anchor="middle">Mo</text>
+          <circle cx="60" cy="148" r="5" fill="#8FA06A"/>
+          <text x="60" y="151" font-family="Jost,sans-serif" font-size="6.5" fill="#F5F2EA" text-anchor="middle">Ma</text>
+          <circle cx="118" cy="148" r="5" fill="#A8C4D4"/>
+          <text x="118" y="151" font-family="Jost,sans-serif" font-size="6.5" fill="#2C3421" text-anchor="middle">Ju</text>
+          <circle cx="32" cy="65" r="5" fill="#A8C4D4"/>
+          <text x="32" y="68" font-family="Jost,sans-serif" font-size="6.5" fill="#2C3421" text-anchor="middle">Ra</text>
+          <circle cx="148" cy="125" r="5" fill="#EDE8DC"/>
+          <text x="148" y="128" font-family="Jost,sans-serif" font-size="6.5" fill="#2C3421" text-anchor="middle">Ke</text>
+        </svg>
+        <div class="section-title-sm" style="margin-bottom:8px;">Planetary positions</div>
+        <div class="planet-list">
+          <div class="planet-row">
+            <div class="planet-name">Sun</div>
+            <div class="planet-pos">Meen 0°14′</div>
+            <div class="planet-meaning">12th · dissolution</div>
+          </div>
+          <div class="planet-row">
+            <div class="planet-name">Moon</div>
+            <div class="planet-pos">Mithun 18°42′</div>
+            <div class="planet-meaning">3rd · communication</div>
+          </div>
+          <div class="planet-row">
+            <div class="planet-name">Rahu</div>
+            <div class="planet-pos">Vrishchik 5°22′</div>
+            <div class="planet-meaning">8th · transformation</div>
+          </div>
+          <div class="planet-row">
+            <div class="planet-name">Jupiter</div>
+            <div class="planet-pos">Mesh 14°08′</div>
+            <div class="planet-meaning">1st · self</div>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item">
+          <div class="nav-icon"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 9L9 3L16 9V16H11V11H7V16H2V9Z" fill="none" stroke="rgba(184,201,160,0.35)" stroke-width="1"/></svg></div>
+          <div class="nav-label">Home</div>
+        </div>
+        <div class="nav-item active">
+          <div class="nav-icon"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6" fill="none" stroke="#B8C9A0" stroke-width="1"/><circle cx="9" cy="9" r="2" fill="none" stroke="#B8C9A0" stroke-width="1"/></svg></div>
+          <div class="nav-label">Chart</div>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon"><svg width="18" height="18" viewBox="0 0 18 18"><rect x="2" y="4" width="14" height="11" rx="2" fill="none" stroke="rgba(184,201,160,0.35)" stroke-width="1"/><line x1="5" y1="8" x2="13" y2="8" stroke="rgba(184,201,160,0.35)" stroke-width="0.8"/><line x1="5" y1="11" x2="10" y2="11" stroke="rgba(184,201,160,0.35)" stroke-width="0.8"/></svg></div>
+          <div class="nav-label">Readings</div>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="6" r="2.5" fill="none" stroke="rgba(184,201,160,0.35)" stroke-width="1"/><path d="M4 15 C4 12 6.5 10 9 10 C11.5 10 14 12 14 15" fill="none" stroke="rgba(184,201,160,0.35)" stroke-width="1"/></svg></div>
+          <div class="nav-label">Circles</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen-label">06 · Community circles</div>
+  <div class="phone">
+    <div class="status-bar">
+      <span class="status-time">9:52</span>
+      <div class="status-icons"><div class="status-dot"></div><div class="status-dot"></div><div class="status-dot"></div></div>
+    </div>
+    <div class="screen">
+      <div class="community-header">
+        <div class="community-title">Circles</div>
+        <div class="community-sub">Offline community · karma-yoga · seva</div>
+      </div>
+      <div class="community-body">
+        <div class="karma-banner">
+          <div class="karma-title">Your karma-yoga hours</div>
+          <div class="karma-text">You have contributed 3 hours of seva this month. Your circle in Delhi meets next Sunday.</div>
+        </div>
+        <div class="section-row" style="margin-top:4px;"><div class="section-title-sm">Circles near you</div></div>
+        <div class="circle-card">
+          <div class="circle-card-top">
+            <div>
+              <div class="circle-name">Delhi Shakta circle</div>
+              <div class="circle-meta">Meets fortnightly · South Delhi</div>
+            </div>
+            <button class="circle-join">Joined</button>
+          </div>
+          <div class="circle-desc">A women's circle rooted in Shakta and Tantric practice. Monthly sādhanā sharing, mantra, and seva coordination.</div>
+          <div class="circle-footer">
+            <div class="circle-members">
+              <div class="member-dot">D</div>
+              <div class="member-dot">R</div>
+              <div class="member-dot">A</div>
+              <div class="member-dot">M</div>
+            </div>
+            <div class="circle-count">18 members</div>
+            <div class="badge-sm badge-vedic" style="margin-left:auto;">Vedic</div>
+          </div>
+        </div>
+        <div class="circle-card">
+          <div class="circle-card-top">
+            <div>
+              <div class="circle-name">Kabbalah study group</div>
+              <div class="circle-meta">Monthly · Online + Mumbai</div>
+            </div>
+            <button class="circle-join">Join</button>
+          </div>
+          <div class="circle-desc">Monthly deep-dives into the Tree of Life, Zohar readings, and cross-tradition synthesis.</div>
+          <div class="circle-footer">
+            <div class="circle-members">
+              <div class="member-dot">S</div>
+              <div class="member-dot">N</div>
+              <div class="member-dot">P</div>
+            </div>
+            <div class="circle-count">11 members</div>
+            <div class="badge-sm badge-kabbalah" style="margin-left:auto;">Kabbalah</div>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item">
+          <div class="nav-icon"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 9L9 3L16 9V16H11V11H7V16H2V9Z" fill="none" stroke="rgba(184,201,160,0.35)" stroke-width="1"/></svg></div>
+          <div class="nav-label">Home</div>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6" fill="none" stroke="rgba(184,201,160,0.35)" stroke-width="1"/><circle cx="9" cy="9" r="2" fill="none" stroke="rgba(184,201,160,0.35)" stroke-width="1"/></svg></div>
+          <div class="nav-label">Chart</div>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon"><svg width="18" height="18" viewBox="0 0 18 18"><rect x="2" y="4" width="14" height="11" rx="2" fill="none" stroke="rgba(184,201,160,0.35)" stroke-width="1"/><line x1="5" y1="8" x2="13" y2="8" stroke="rgba(184,201,160,0.35)" stroke-width="0.8"/><line x1="5" y1="11" x2="10" y2="11" stroke="rgba(184,201,160,0.35)" stroke-width="0.8"/></svg></div>
+          <div class="nav-label">Readings</div>
+        </div>
+        <div class="nav-item active">
+          <div class="nav-icon"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="6" r="2.5" fill="none" stroke="#B8C9A0" stroke-width="1"/><path d="M4 15 C4 12 6.5 10 9 10 C11.5 10 14 12 14 15" fill="none" stroke="#B8C9A0" stroke-width="1"/></svg></div>
+          <div class="nav-label">Circles</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
